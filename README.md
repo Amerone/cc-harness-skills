@@ -1,55 +1,55 @@
 # CC Harness Skills
 
-Portable agent skills distilled from a publicly mirrored `CC` coding-agent codebase, then rewritten so they can be installed in `Claude Code`, `Codex`, and `OpenClaw` without depending on private runtime internals.
+这是一套可移植的智能体技能，从公开镜像的 `CC` 编码智能体代码库中提炼而来，并经过重写，使其无需依赖私有运行时内部实现即可安装到 `Claude Code`、`Codex` 和 `OpenClaw` 中。
 
-This repo is not a source dump. It is a cleaned skill pack:
+本仓库并非源码堆砌，而是一个经过清理的技能包：
 
-- prompts extracted into reusable templates
-- host-agnostic helper scripts
-- portable `SKILL.md` bundles
-- release and smoke-test docs for public distribution
+- 将提示词提取为可复用的模板
+- 与宿主无关的辅助脚本
+- 可移植的 `SKILL.md` 包
+- 用于公开分发的发布文档与冒烟测试文档
 
-If you are building with coding agents, these are the parts that usually separate a fun demo from a stable toolchain:
+如果你正在用编码智能体做开发，下面这些通常正是区分"有趣的演示"和"稳定的工具链"的关键部分：
 
-- memory that stays useful instead of rotting
-- compression that preserves user corrections
-- verification that does not trust "done"
-- multi-agent routing that does not pollute the main context
-- proactive jobs with explicit limits
+- 始终有用、不会腐化的记忆
+- 能保留用户纠正的压缩
+- 不轻信"已完成"的验证
+- 不污染主上下文的多智能体路由
+- 带有明确限制的主动式任务
 
-This repo packages those patterns into six installable skills.
+本仓库把这些模式打包成六个可安装的技能。
 
-## Why This Exists
+## 为什么会有这个项目
 
-Most agent repos share the same hard problems:
+大多数智能体仓库都面临同样的难题：
 
-- how to keep memory useful without storing stale code facts
-- how to compress long conversations without losing user corrections
-- how to verify claimed completion instead of trusting it
-- how to coordinate multiple agents without turning the main context into garbage
-- how to add lightweight proactive behavior without building a dangerous daemon
+- 如何让记忆保持有用，又不存储过时的代码事实
+- 如何压缩长对话而不丢失用户的纠正
+- 如何验证所声称的完成，而不是盲目信任
+- 如何协调多个智能体，又不让主上下文沦为垃圾
+- 如何加入轻量级的主动式行为，又不至于搭建一个危险的守护进程
 
-The six skills in this repo package those patterns into download-ready bundles.
+本仓库中的六个技能把这些模式打包成了开箱即用的发布包。
 
-## Who This Is For
+## 适合谁
 
-- builders who want better agent behavior without forking a full agent product
-- teams using `Claude Code`, `Codex`, or `OpenClaw` and wanting a shared skill layer
-- people studying `CC`-style harness design but needing something publishable and portable
-- anyone who wants prompts plus scripts, not prompts alone
+- 想要更好的智能体行为、又不愿 fork 整个智能体产品的开发者
+- 使用 `Claude Code`、`Codex` 或 `OpenClaw`，并希望拥有一套共享技能层的团队
+- 研究 `CC` 式 harness 设计、但需要可发布、可移植成果的人
+- 想要"提示词加脚本"而不仅仅是"提示词"的人
 
-## Skill Pack
+## 技能包
 
-| Public name | Slug | What it does | Best hosts |
+| 公开名称 | Slug | 功能 | 最佳宿主 |
 | --- | --- | --- | --- |
-| CC Dream Memory | `dream-memory` | Consolidates logs, recent sessions, and topic memories into a short durable memory index. | Claude Code, Codex, OpenClaw |
-| CC Memory Extractor | `memory-extractor` | Extracts durable `user`, `feedback`, `project`, and `reference` memories from recent turns. | Claude Code, Codex, OpenClaw |
-| CC Verification Gate | `verification-gate` | Runs a read-only challenge pass after implementation to distinguish verified from merely claimed done. | Claude Code, Codex |
-| CC Swarm Coordinator | `swarm-coordinator` | Splits large work into research, synthesis, implementation, and verification with bounded workers. | Claude Code, Codex, OpenClaw |
-| CC Context Compressor | `structured-context-compressor` | Produces a nine-part continuation summary for long sessions and handoffs. | Claude Code, Codex, OpenClaw |
-| CC Kairos Lite | `kairos-lite` | Adds lightweight proactive jobs with schedule, sleep, brief, and expiry rules. | Claude Code, OpenClaw |
+| CC Dream Memory | `dream-memory` | 把日志、近期会话和主题记忆整合成一份精简、持久的记忆索引。 | Claude Code, Codex, OpenClaw |
+| CC Memory Extractor | `memory-extractor` | 从最近的对话轮次中提取持久的 `user`、`feedback`、`project` 和 `reference` 记忆。 | Claude Code, Codex, OpenClaw |
+| CC Verification Gate | `verification-gate` | 在实现完成后运行一次只读的质询环节，以区分"已验证"和"仅仅声称完成"。 | Claude Code, Codex |
+| CC Swarm Coordinator | `swarm-coordinator` | 用受限的工作者把大型工作拆分为研究、综合、实现和验证。 | Claude Code, Codex, OpenClaw |
+| CC Context Compressor | `structured-context-compressor` | 为长会话和交接生成一份九部分的续接摘要。 | Claude Code, Codex, OpenClaw |
+| CC Kairos Lite | `kairos-lite` | 加入轻量级的主动式任务，带有调度、休眠、简报和过期规则。 | Claude Code, OpenClaw |
 
-Each bundle lives in [`skills/`](/Users/carl/Downloads/codegod/skills/README.md) and includes:
+每个发布包都位于 [`skills/`](/Users/carl/Downloads/codegod/skills/README.md) 中，包含：
 
 - `SKILL.md`
 - `references/prompt-template.md`
@@ -57,32 +57,32 @@ Each bundle lives in [`skills/`](/Users/carl/Downloads/codegod/skills/README.md)
 - `scripts/...`
 - `README.md`
 
-## Start Here
+## 从这里开始
 
-If you only try three things, try these first:
+如果你只想先试三样东西，就先试这些：
 
-1. install `dream-memory`
-2. install `verification-gate`
-3. install `structured-context-compressor`
+1. 安装 `dream-memory`
+2. 安装 `verification-gate`
+3. 安装 `structured-context-compressor`
 
-That gives you one memory workflow, one quality gate, and one continuation artifact. It is the fastest way to feel whether this repo is useful.
+这会给你一套记忆工作流、一道质量关卡和一个续接产物。这是最快感受这个仓库是否有用的方式。
 
-## Quick Start
+## 快速开始
 
-Run the basic bundle checks first:
+先运行基础的发布包检查：
 
 ```bash
 bash ./skills/check_all.sh
 ```
 
-Install one skill into a host runtime:
+把一个技能安装到某个宿主运行时：
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -R ./skills/dream-memory ~/.claude/skills/
 ```
 
-Then invoke it in `Claude Code`:
+然后在 `Claude Code` 中调用它：
 
 ```text
 Use /dream-memory to consolidate the memory directory before we continue.
@@ -93,7 +93,7 @@ mkdir -p ~/.codex/skills
 cp -R ./skills/dream-memory ~/.codex/skills/
 ```
 
-Then invoke it in `Codex`:
+然后在 `Codex` 中调用它：
 
 ```text
 Use /dream-memory and consolidate recent memory files into one stable index.
@@ -104,47 +104,47 @@ mkdir -p ~/.openclaw/workspace/skills
 cp -R ./skills/dream-memory ~/.openclaw/workspace/skills/
 ```
 
-Then check it in `OpenClaw`:
+然后在 `OpenClaw` 中检查它：
 
 ```bash
 openclaw skills info dream-memory
 ```
 
-Publish to ClawHub after checks:
+检查通过后发布到 ClawHub：
 
 ```bash
 bash ./skills/publish_all.sh 0.1.0
 ```
 
-## Release Docs
+## 发布文档
 
-- Publisher guide: [`skills/README.md`](/Users/carl/Downloads/codegod/skills/README.md)
-- Release order and copy: [`skills/RELEASE_PLAN.md`](/Users/carl/Downloads/codegod/skills/RELEASE_PLAN.md)
-- Smoke-test report: [`skills/TEST_REPORT.md`](/Users/carl/Downloads/codegod/skills/TEST_REPORT.md)
+- 发布者指南：[`skills/README.md`](/Users/carl/Downloads/codegod/skills/README.md)
+- 发布顺序与文案：[`skills/RELEASE_PLAN.md`](/Users/carl/Downloads/codegod/skills/RELEASE_PLAN.md)
+- 冒烟测试报告：[`skills/TEST_REPORT.md`](/Users/carl/Downloads/codegod/skills/TEST_REPORT.md)
 
-## Naming
+## 命名
 
-Recommended public GitHub repo name: `cc-harness-skills`
+推荐的公开 GitHub 仓库名：`cc-harness-skills`
 
-Good alternatives:
+不错的备选：
 
 - `cc-agent-skills`
 - `cc-harness-kit`
 - `cc-portable-skills`
 
-The public naming uses `CC` on purpose: it signals the origin of the ideas without hard-coding a full vendor product name into the repo identity.
+公开命名特意使用 `CC`：它点明了这些想法的来源，同时又不会把某个完整的厂商产品名硬编码进仓库身份里。
 
-## What Is Verified
+## 已验证的内容
 
-Latest smoke-test status:
+最新冒烟测试状态：
 
-- `Claude Code`: six skills load successfully
-- `OpenClaw`: six skills resolve as `Ready`
-- `Codex`: bundle structure is verified; runtime smoke test is pending local auth
+- `Claude Code`：六个技能均成功加载
+- `OpenClaw`：六个技能均解析为 `Ready`
+- `Codex`：发布包结构已验证；运行时冒烟测试因本地认证待完成而尚未进行
 
-Full report: [`skills/TEST_REPORT.md`](/Users/carl/Downloads/codegod/skills/TEST_REPORT.md)
+完整报告：[`skills/TEST_REPORT.md`](/Users/carl/Downloads/codegod/skills/TEST_REPORT.md)
 
-## Project Layout
+## 项目布局
 
 ```text
 skills/
@@ -156,4 +156,4 @@ skills/
   kairos-lite/
 ```
 
-Internal working notes and non-publishable local experiments still live under `.codex/skills/`, but the public release surface for this project is the root `skills/` directory.
+内部工作笔记和不可发布的本地实验仍然存放在 `.codex/skills/` 下，但本项目对外的公开发布面是根目录下的 `skills/` 目录。

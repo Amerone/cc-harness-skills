@@ -1,33 +1,33 @@
 # CC Memory Extractor
 
-`memory-extractor` is a portable skill for extracting durable collaboration memory from recent turns.
+`memory-extractor` 是一个可移植的技能，用于从最近的对话轮次中提取持久的协作记忆。
 
-It stores four stable classes of memory: `user`, `feedback`, `project`, and `reference`. The key design rule is simple: remember durable preferences and constraints, but do not store drifting code facts that should be re-read from source.
+它存储四类稳定的记忆：`user`、`feedback`、`project` 和 `reference`。其核心设计原则很简单：记住持久的偏好与约束，但不要存储那些应当从源头重新读取的、会随时间漂移的代码事实。
 
-## Best For
+## 适用场景
 
-- capturing user preferences
-- saving working-style feedback
-- recording non-code project constraints
-- storing stable external references
+- 捕获用户偏好
+- 保存工作风格方面的反馈
+- 记录与代码无关的项目约束
+- 存储稳定的外部引用
 
-## Included Files
+## 包含文件
 
 - `SKILL.md`
 - `references/prompt-template.md`
 - `references/source-notes.md`
 - `scripts/memory_manifest.py`
 
-## Quick Start
+## 快速开始
 
 ```bash
 python3 ./scripts/memory_manifest.py --memory-root /path/to/memory
 ```
 
-Then use the extraction flow in `SKILL.md`.
+然后按照 `SKILL.md` 中的提取流程操作。
 
-## Host Fit
+## 宿主适配
 
-- Claude Code: strong fit
-- Codex: strong fit
-- OpenClaw: strong fit
+- Claude Code：高度契合
+- Codex：高度契合
+- OpenClaw：高度契合

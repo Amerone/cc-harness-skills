@@ -1,16 +1,16 @@
-# Publishing Guide
+# 发布指南
 
-This directory contains the public release bundles for the six portable `CC`-derived skills.
+本目录包含六个可移植的、源自 `CC` 的技能的公开发布包。
 
-## Recommended Naming
+## 推荐命名
 
-Recommended GitHub repo name:
+推荐的 GitHub 仓库名：
 
 - `cc-harness-skills`
 
-Recommended public skill names:
+推荐的公开技能名称：
 
-| Slug | Public name |
+| Slug | 公开名称 |
 | --- | --- |
 | `dream-memory` | CC Dream Memory |
 | `memory-extractor` | CC Memory Extractor |
@@ -19,9 +19,9 @@ Recommended public skill names:
 | `structured-context-compressor` | CC Context Compressor |
 | `kairos-lite` | CC Kairos Lite |
 
-Keep the slugs stable. Put branding in the display name, not the directory name.
+保持 slug 稳定不变。把品牌信息放在显示名称里，而不是目录名里。
 
-## Bundle Layout
+## 发布包结构
 
 ```text
 <skill-name>/
@@ -34,9 +34,9 @@ Keep the slugs stable. Put branding in the display name, not the directory name.
     └── ...
 ```
 
-## Release Order
+## 发布顺序
 
-Release in this order:
+按以下顺序发布：
 
 1. `dream-memory`
 2. `memory-extractor`
@@ -45,61 +45,61 @@ Release in this order:
 5. `swarm-coordinator`
 6. `kairos-lite`
 
-Why this order:
+为什么是这个顺序：
 
-- the first three are the easiest to understand and install
-- `verification-gate` is a strong quality/safety story after the memory pair
-- `swarm-coordinator` is more advanced and benefits from the earlier context
-- `kairos-lite` should come last because proactive behavior needs the most caution
+- 前三个最容易理解和安装
+- `verification-gate` 紧随这对记忆技能之后，是一个有力的质量/安全卖点
+- `swarm-coordinator` 更为进阶，受益于前面铺垫的上下文
+- `kairos-lite` 应当放在最后，因为主动式行为最需要谨慎对待
 
-## Release Tag Plan
+## 发布标签规划
 
-Use a simple tag line:
+使用一条简单的标签线：
 
-- `v0.1.0`: first public batch of all six skills
-- `v0.1.x`: README, prompt, and script fixes with no workflow redesign
-- `v0.2.0`: material workflow change in one or more skills
+- `v0.1.0`：六个技能的首个公开批次
+- `v0.1.x`：README、提示词和脚本的修复，不涉及工作流重新设计
+- `v0.2.0`：一个或多个技能的实质性工作流变更
 
-Do not create a separate Git tag per skill unless the repo later splits into multiple packages.
+除非该仓库日后拆分为多个包，否则不要为每个技能单独创建 Git 标签。
 
-## Local Checks
+## 本地检查
 
 ```bash
 bash ./skills/check_all.sh
 ```
 
-## Install Examples
+## 安装示例
 
-Claude Code:
+Claude Code：
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -R ./skills/dream-memory ~/.claude/skills/
 ```
 
-Codex:
+Codex：
 
 ```bash
 mkdir -p ~/.codex/skills
 cp -R ./skills/dream-memory ~/.codex/skills/
 ```
 
-OpenClaw:
+OpenClaw：
 
 ```bash
 mkdir -p ~/.openclaw/workspace/skills
 cp -R ./skills/dream-memory ~/.openclaw/workspace/skills/
 ```
 
-## ClawHub Publish
+## 发布到 ClawHub
 
-Install the CLI if needed:
+如有需要，先安装 CLI：
 
 ```bash
 npm i -g clawhub
 ```
 
-Publish a single skill:
+发布单个技能：
 
 ```bash
 clawhub publish ./skills/dream-memory \
@@ -109,13 +109,13 @@ clawhub publish ./skills/dream-memory \
   --tags latest,memory,agent
 ```
 
-Publish the full batch:
+发布整个批次：
 
 ```bash
 bash ./skills/publish_all.sh 0.1.0
 ```
 
-## Related Docs
+## 相关文档
 
-- Release copy and order: [RELEASE_PLAN.md](/Users/carl/Downloads/codegod/skills/RELEASE_PLAN.md)
-- Smoke-test results: [TEST_REPORT.md](/Users/carl/Downloads/codegod/skills/TEST_REPORT.md)
+- 发布文案与顺序：[RELEASE_PLAN.md](/Users/carl/Downloads/codegod/skills/RELEASE_PLAN.md)
+- 冒烟测试结果：[TEST_REPORT.md](/Users/carl/Downloads/codegod/skills/TEST_REPORT.md)

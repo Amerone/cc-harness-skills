@@ -1,24 +1,24 @@
 # CC Dream Memory
 
-`dream-memory` is a portable memory-consolidation skill for coding agents.
+`dream-memory` 是一个面向编码智能体的可移植记忆整合技能。
 
-It turns recent logs, session transcripts, and existing memory files into a shorter, more stable long-term memory set. The workflow is inspired by the public `CC` dream-style memory pass, but rewritten to avoid private runtime dependencies.
+它把最近的日志、会话记录和已有的记忆文件，转化为一套更精简、更稳定的长期记忆集合。该工作流的灵感来自公开的 `CC` 梦境式记忆整理过程，但经过重写以避免依赖私有运行时。
 
-## Best For
+## 适用场景
 
-- nightly memory cleanup
-- merging duplicate memory notes
-- converting relative dates to absolute dates
-- keeping `MEMORY.md` short and prompt-friendly
+- 每晚的记忆清理
+- 合并重复的记忆笔记
+- 将相对日期转换为绝对日期
+- 让 `MEMORY.md` 保持简短、易于放入提示词
 
-## Included Files
+## 包含文件
 
 - `SKILL.md`
 - `references/prompt-template.md`
 - `references/source-notes.md`
 - `scripts/dream_memory.py`
 
-## Quick Start
+## 快速开始
 
 ```bash
 python3 ./scripts/dream_memory.py \
@@ -26,10 +26,10 @@ python3 ./scripts/dream_memory.py \
   --transcripts-dir /path/to/transcripts
 ```
 
-Then apply the workflow in `SKILL.md` with the prompt template in `references/prompt-template.md`.
+然后结合 `references/prompt-template.md` 中的提示词模板，应用 `SKILL.md` 中的工作流。
 
-## Host Fit
+## 宿主适配
 
-- Claude Code: strong fit
-- Codex: strong fit
-- OpenClaw: strong fit
+- Claude Code：高度契合
+- Codex：高度契合
+- OpenClaw：高度契合

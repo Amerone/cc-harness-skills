@@ -1,24 +1,24 @@
 # CC Kairos Lite
 
-`kairos-lite` is a portable proactive-agent skill for scheduled checks and short background jobs.
+`kairos-lite` 是一个可移植的主动式智能体技能，用于定时检查和短时后台任务。
 
-It extracts the useful parts of a proactive mode: schedule, sleep, brief, and expiry. It deliberately avoids assuming a permanent daemon or a private host notification system.
+它提炼了主动模式中真正有用的部分：调度、休眠、简报和过期。它刻意避免假设存在一个常驻守护进程或某种私有的宿主通知系统。
 
-## Best For
+## 适用场景
 
-- repo patrol jobs
-- follow-up checks
-- brief-style status messages
-- proactive work with a fixed expiry window
+- 仓库巡检任务
+- 后续跟进检查
+- 简报式的状态消息
+- 带有固定过期窗口的主动式工作
 
-## Included Files
+## 包含文件
 
 - `SKILL.md`
 - `references/prompt-template.md`
 - `references/source-notes.md`
 - `scripts/job_spec.py`
 
-## Quick Start
+## 快速开始
 
 ```bash
 python3 ./scripts/job_spec.py \
@@ -27,10 +27,10 @@ python3 ./scripts/job_spec.py \
   --schedule "0 9 * * 1-5"
 ```
 
-Then map the generated job spec into your host automation flow.
+然后将生成的任务规格映射到你的宿主自动化流程中。
 
-## Host Fit
+## 宿主适配
 
-- Claude Code: strong fit
-- Codex: workable, but requires host automation around it
-- OpenClaw: strong fit
+- Claude Code：高度契合
+- Codex：可用，但需要围绕它搭建宿主自动化
+- OpenClaw：高度契合

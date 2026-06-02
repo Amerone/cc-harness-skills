@@ -1,33 +1,33 @@
 # CC Verification Gate
 
-`verification-gate` is a portable read-only review skill that checks whether an implementation is actually done.
+`verification-gate` 是一个可移植的只读评审技能，用于检查某项实现是否真正完成。
 
-It is designed for the moment after coding appears complete: gather context, inspect what changed, and force a separate verification pass to label the result as verified, unverified, or failed.
+它专为编码看似完成之后的那一刻而设计：收集上下文，检查改动了什么，并强制执行一次独立的验证环节，把结果标记为已验证、未验证或失败。
 
-## Best For
+## 适用场景
 
-- post-implementation verification
-- checking whether tests truly ran
-- edge-case review before reporting completion
-- preventing optimistic false-finish messages
+- 实现完成后的验证
+- 检查测试是否真正运行过
+- 在报告完成前进行边界情况评审
+- 防止过于乐观的虚假完成消息
 
-## Included Files
+## 包含文件
 
 - `SKILL.md`
 - `references/prompt-template.md`
 - `references/source-notes.md`
 - `scripts/verification_context.py`
 
-## Quick Start
+## 快速开始
 
 ```bash
 python3 ./scripts/verification_context.py --repo /path/to/repo
 ```
 
-Then run the verifier workflow from `SKILL.md`.
+然后运行 `SKILL.md` 中的验证者工作流。
 
-## Host Fit
+## 宿主适配
 
-- Claude Code: strong fit
-- Codex: strong fit
-- OpenClaw: workable, but strongest when the host supports a separate verifier pass
+- Claude Code：高度契合
+- Codex：高度契合
+- OpenClaw：可用，但在宿主支持独立验证环节时效果最佳

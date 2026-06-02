@@ -1,24 +1,24 @@
 # CC Swarm Coordinator
 
-`swarm-coordinator` is a portable multi-agent coordination skill for tasks that are too large or too noisy for one monolithic agent loop.
+`swarm-coordinator` 是一个可移植的多智能体协调技能，适用于那些对单个庞大智能体循环来说过于庞大或过于嘈杂的任务。
 
-It keeps a coordinator focused on planning and synthesis while bounded workers handle research, implementation, and verification. The skill packages the organizational pattern, not a host-specific swarm runtime.
+它让协调者专注于规划与综合，而由受限的工作者负责研究、实现和验证。该技能封装的是这套组织模式，而非某个特定宿主的集群运行时。
 
-## Best For
+## 适用场景
 
-- broad codebase exploration
-- cross-file bug hunts
-- parallel review or research passes
-- tasks that need explicit synthesis before implementation
+- 大范围的代码库探索
+- 跨文件的缺陷排查
+- 并行的评审或研究环节
+- 需要在实现前进行明确综合的任务
 
-## Included Files
+## 包含文件
 
 - `SKILL.md`
 - `references/prompt-template.md`
 - `references/source-notes.md`
 - `scripts/task_board.py`
 
-## Quick Start
+## 快速开始
 
 ```bash
 python3 ./scripts/task_board.py \
@@ -28,10 +28,10 @@ python3 ./scripts/task_board.py \
   --worker verification
 ```
 
-Then use the coordinator workflow from `SKILL.md`.
+然后使用 `SKILL.md` 中的协调者工作流。
 
-## Host Fit
+## 宿主适配
 
-- Claude Code: strong fit
-- Codex: strong fit
-- OpenClaw: good fit for lightweight or manually coordinated swarms
+- Claude Code：高度契合
+- Codex：高度契合
+- OpenClaw：适合轻量级或手动协调的集群
